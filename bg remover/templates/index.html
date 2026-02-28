@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Remover - Remove BG Instantly</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">✨ BG Remover By Prince Tiwari</h1>
+                <p class="tagline">Remove background from images instantly</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="card">
+                <!-- Upload Section -->
+                <div class="upload-section">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="fileInput" accept="image/*" class="file-input" hidden>
+                        <label for="fileInput" class="btn btn-primary btn-upload">
+                            <span class="btn-icon">📁</span>
+                            <span class="btn-text">Choose Image</span>
+                        </label>
+                    </div>
+                    <p class="upload-hint">or drag and drop your image here</p>
+                </div>
+
+                <!-- Preview Section -->
+                <div class="preview-section">
+                    <div class="preview-container">
+                        <div class="preview-box original-preview">
+                            <img id="originalImage" src="" alt="Original Image" class="preview-image">
+                            <p id="originalLabel" class="preview-label">Original Image</p>
+                        </div>
+
+                        <div class="preview-box processed-preview">
+                            <img id="processedImage" src="" alt="Processed Image" class="preview-image">
+                            <p id="processedLabel" class="preview-label">Processed Image</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Button Section -->
+                <div class="button-section">
+                    <button id="removeBtn" class="btn btn-success btn-action" disabled>
+                        <span class="btn-icon">🎯</span>
+                        <span class="btn-text">Remove Background</span>
+                    </button>
+                    
+                    <button id="downloadBtn" class="btn btn-info btn-action" disabled>
+                        <span class="btn-icon">⬇️</span>
+                        <span class="btn-text">Download</span>
+                    </button>
+                    
+                    <button id="resetBtn" class="btn btn-danger btn-action">
+                        <span class="btn-icon">🔄</span>
+                        <span class="btn-text">Reset</span>
+                    </button>
+                </div>
+
+                <!-- Filter / Edit Controls -->
+                <div class="filter-section">
+                    <h2>Edit Photo</h2>
+                    <p id="filterHint" class="filter-hint">Load an image to enable editing controls</p>
+                    <div class="slider-group">
+                        <label>Brightness
+                            <input type="range" id="brightness" min="-100" max="100" value="0">
+                            <span class="slider-value" id="brightnessVal">0</span>
+                        </label>
+                        <label>Exposure
+                            <input type="range" id="exposure" min="-100" max="100" value="0">
+                            <span class="slider-value" id="exposureVal">0</span>
+                        </label>
+                        <label>Contrast
+                            <input type="range" id="contrast" min="-100" max="100" value="0">
+                            <span class="slider-value" id="contrastVal">0</span>
+                        </label>
+                        <label>Saturation
+                            <input type="range" id="saturate" min="-100" max="100" value="0">
+                            <span class="slider-value" id="saturateVal">0</span>
+                        </label>
+                        <label>Blur
+                            <input type="range" id="blur" min="0" max="10" step="0.1" value="0">
+                            <span class="slider-value" id="blurVal">0</span>
+                        </label>
+                    </div>
+                    <div class="toggle-group">
+                        <label><input type="checkbox" id="grayscale"> Black &amp; White</label>
+                        <label><input type="checkbox" id="invert"> Invert</label>
+                    </div>
+                    <div class="preset-group">
+                        <button class="btn btn-secondary preset-btn" data-preset="none">None</button>
+                        <button class="btn btn-secondary preset-btn" data-preset="bw">B&amp;W</button>
+                        <button class="btn btn-secondary preset-btn" data-preset="vintage">Vintage</button>
+                        <button class="btn btn-secondary preset-btn" data-preset="cool">Cool</button>
+                        <button class="btn btn-secondary preset-btn" data-preset="warm">Warm</button>
+                    </div>
+                    <!-- transform / rotate/flip controls -->
+                    <div class="transform-group">
+                        <button id="rotateLeftBtn" class="btn btn-secondary">↺ Rotate Left</button>
+                        <button id="rotateRightBtn" class="btn btn-secondary">↻ Rotate Right</button>
+                        <button id="flipHBtn" class="btn btn-secondary">⇋ Flip H</button>
+                        <button id="flipVBtn" class="btn btn-secondary">⇅ Flip V</button>
+                    </div>
+                    <button id="resetFiltersBtn" class="btn btn-danger">Reset Filters</button>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div id="loadingSpinner" class="loading-spinner hidden">
+                    <div class="spinner"></div>
+                    <p>Processing your image...</p>
+                </div>
+
+                <!-- Status Message -->
+                <div id="statusMessage" class="status-message"></div>
+
+                <!-- Dialog overlay for user messages -->
+                <div id="dialogOverlay" class="dialog-overlay hidden">
+                    <div class="dialog-box">
+                        <p id="dialogText"></p>
+                        <button id="dialogOk" class="btn btn-primary">OK</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 BG Remover. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

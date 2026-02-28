@@ -42,7 +42,10 @@ def remove_bg():
     byte_io.seek(0)
 
     return send_file(byte_io, mimetype='image/png')
+    
+import os
 
-if __name__ == '__main__':
-    # run on localhost:5000 by default; debug mode enabled for development
-    app.run(debug=True)
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
+
